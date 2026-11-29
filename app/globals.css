@@ -1,26 +1,69 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer components {
+  /* ── Form elements ── */
+  .input, .textarea {
+    @apply w-full rounded-lg border border-gray-200 dark:border-gray-700
+           bg-white dark:bg-gray-800
+           px-3 py-2 text-sm
+           text-gray-900 dark:text-gray-100
+           placeholder-gray-400
+           focus:outline-none focus:ring-2 focus:ring-indigo-400
+           disabled:opacity-50 disabled:cursor-not-allowed
+           transition;
   }
-}
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  .textarea {
+    @apply resize-y;
+  }
+
+  .label {
+    @apply block text-xs font-medium text-gray-600 dark:text-gray-400 mb-1;
+  }
+
+  /* ── Buttons ── */
+  .btn-primary {
+    @apply rounded-lg bg-indigo-500 hover:bg-indigo-600 active:bg-indigo-700
+           text-white text-sm font-medium px-4 py-2
+           disabled:opacity-50 disabled:cursor-not-allowed
+           transition;
+  }
+
+  .btn-secondary {
+    @apply rounded-lg bg-gray-100 hover:bg-gray-200 dark:bg-gray-800 dark:hover:bg-gray-700
+           text-gray-700 dark:text-gray-300 text-sm font-medium px-4 py-2
+           disabled:opacity-50 disabled:cursor-not-allowed
+           transition;
+  }
+
+  .btn-danger {
+    @apply rounded-lg bg-red-100 hover:bg-red-200 dark:bg-red-900 dark:hover:bg-red-800
+           text-red-700 dark:text-red-300 text-sm font-medium px-4 py-2
+           disabled:opacity-50 disabled:cursor-not-allowed
+           transition;
+  }
+
+  .btn-ghost {
+    @apply text-gray-500 hover:text-gray-800 dark:hover:text-gray-200
+           text-xs px-1 py-0.5 rounded
+           disabled:opacity-30 disabled:cursor-not-allowed
+           transition;
+  }
+
+  /* ── Card ── */
+  .card {
+    @apply rounded-2xl border border-gray-200 dark:border-gray-800
+           bg-white dark:bg-gray-900 p-5 shadow-sm;
+  }
+
+  /* ── Tabs ── */
+  .tab {
+    @apply px-4 py-1.5 rounded-lg text-sm font-medium transition;
+  }
+  .tab-active {
+    @apply bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400;
+  }
+  .tab-inactive {
+    @apply text-gray-500 hover:text-gray-800 dark:hover:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800;
+  }
 }
